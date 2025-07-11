@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "version": 1,
+    "authoring-tool": "style-dictionary",
+    "modes": {
+      "color-scheme": "dark",
+      "theme": "muted",
+      "size": "tablet"
+    },
+    "names": {
+      "figma": {
+        "type": "design",
+        "built": false
+      },
+      "tokensstudio": {
+        "type": "token-editor",
+        "built": false
+      },
+      "legacy-code-data": {
+        "type": "code",
+        "description": "Legacy design data stored in our app as CSS custom properties, prior to the adoption of design tokens",
+        "built": false
+      },
+      "css": {
+        "type": "code",
+        "description": "Built CSS representations of design tokens maintained by our DS team",
+        "built": true
+      }
+    },
+    "source": "tokensstudio"
+  },
+  "data": [
+    {
+      "$name": "color.bg.danger",
+      "$path": ["color", "bg", "danger"],
+      "$value": "#db4030",
+      "$type": "color",
+      "$deprecated": false,
+      "$extension": {
+        "app.terrazzo.listing": {
+          "names": {
+            "figma": "color/bg/danger",
+            "penpot": "color.bg.danger",
+            "tokensstudio": "color.bg.danger",
+            "css": "--color-bg-danger"
+          },
+          "subtype": "fgColor",
+          "previewValue": "#db4030",
+          "originalValue": "{primitive.orange.600}"
+        }
+      }
+    },
+    {
+      "$name": "background.error",
+      "$path": ["legacy-code-data", "background", "error"],
+      "$value": "#db4030",
+      "$type": "color",
+      "$deprecated": true,
+      "$extension": {
+        "app.terrazzo.listing": {
+          "source": "legacy-code-data",
+          "names": {
+            "legacy-code-data": "--background-error",
+            "css": "--background-error"
+          },
+          "subtype": "fgColor",
+          "previewValue": "#db4030",
+          "originalValue": "{primitive.orange.600}"
+        }
+      }
+    }
+  ]
+}

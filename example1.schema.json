@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://terrazzo.app/token-listing.schema.json",
+  "title": "Token Listing",
+  "description": "Listing of design tokens built for a given platform by a token translation tool.",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Metadata about the token listing.",
+      "properties": {
+        "version": {
+          "type": "number",
+          "description": "The version of the token listing format in use."
+        },
+        "authoring-tool": {
+          "type": "string",
+          "description": "The tool used to create the token listing.",
+          "minLength": 1
+        },
+        "modes": {
+          "type": "object",
+          "description": "Modes applied when creating this token listing.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "names": {
+          "type": "object",
+          "description": "Metadata on the alternative design token names stored in this listing.",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "source": {
+          "type": "string",
+          "description": "Source of truth for the design tokens in this listing, can be overridden for specific tokens when multiple sources of truth co-exist.",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "version",
+        "authoring-tool",
+        "modes",
+        "names"
+      ]
+    },
+    "data": {
+      "type": "array",
+      "description": "Design tokens in the listing.",
+      "uniqueItems": true,
+      "minItems": 0,
+      "items": {
+        "required": [
+          "$name",
+          "$value",
+          "$type",
+          "$deprecated"
+        ],
+        "properties": {
+          "$name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "$path": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "$value": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/properties/data/items/properties/$value"
+                }
+              }
+            ],
+            "minLength": 1
+          },
+          "$type": {
+            "type": "string",
+            "enum": [
+              "dimension",
+              "color",
+              "fontFamily",
+              "fontWeight",
+              "duration",
+              "cubicBezier",
+              "number",
+              "strokeStyle",
+              "shadow",
+              "border",
+              "transition",
+              "gradient",
+              "typography"
+            ]
+          },
+          "$deprecated": {
+            "type": "boolean"
+          },
+          "$extension": {
+            "type": "object",
+            "properties": {
+              "app.terrazzo.listing": {
+                "type": "object",
+                "properties": {
+                  "names": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "source": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "previewValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": {
+                          "$ref": "#/properties/data/items/properties/$previewValue"
+                        }
+                      }
+                    ],
+                    "minLength": 1
+                  },
+                  "originalValue": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "object",
+                        "additionalProperties": {
+                          "$ref": "#/properties/data/items/properties/$previewValue"
+                        }
+                      }
+                    ],
+                    "minLength": 1
+                  },
+                  "subtype": {
+                    "type": "string",
+                    "enum": [
+                      "bgColor",
+                      "fgColor",
+                      "borderColor",
+                      "padding",
+                      "margin",
+                      "gap",
+                      "size",
+                      "borderWidth",
+                      "borderRadius"
+                    ]
+                  }
+                },
+                "required": [
+                  "names",
+                  "previewValue",
+                  "originalValue"
+                ]
+              }
+            },
+            "required": [
+              "app.terrazzo.listing"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "meta",
+    "data"
+  ]
+}
